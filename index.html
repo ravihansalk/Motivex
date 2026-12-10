@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Motivex Automotive – trusted local mechanics in New Zealand. WOF inspections, servicing, diagnostics, brakes, tyres, hybrid & EV care.">
+<meta name="description" content="Motivex Automotive – trusted local mechanics at 97c Norton Road, Hamilton. WOF, mechanical repair, electrical repair, brakes &amp; clutches, tyres &amp; servicing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -65,7 +65,11 @@ nav.main a:hover::after,nav.main a.active::after{width:100%}
 .slide.active{opacity:1;visibility:visible}
 .slide .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 3s ease-out;filter:brightness(1.12) saturate(1.1)}
 .slide.active .bg{transform:scale(1)}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,10,12,.72) 0%,rgba(10,10,12,.42) 42%,rgba(10,10,12,0) 100%)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,10,12,.78) 0%,rgba(10,10,12,.45) 38%,rgba(10,10,12,0) 62%)}
+/* Red theme tint over every slide photo */
+.slide .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(227,30,36,0) 45%,rgba(227,30,36,.28) 100%);mix-blend-mode:multiply}
+@media (max-width:880px){.slide .bg{background-size:cover!important;background-position:center!important}}
+.slide .bg::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--red);z-index:1}
 .slide h1,.slide h2,.slide p{text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .slide .content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:var(--wrap);margin:0 auto;padding:0 24px;color:#fff}
 .slide .content > *{opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .5s ease}
@@ -135,11 +139,20 @@ section{padding:110px 0}
 .svc .ico{width:66px;height:66px;border-radius:16px;background:rgba(227,30,36,.1);display:grid;place-items:center;color:var(--red);margin-bottom:24px;transition:.35s}
 .svc:hover .ico{background:var(--red);color:#fff}
 .svc .ico svg{width:34px;height:34px}
+/* Two-tone service icons matching the flyer: grey part + red accent */
+.svc .ico.tt{width:76px;height:76px;background:#fce8e9;--ic-p:#3a3d44;--ic-a:var(--red);--ic-bg:#fce8e9}
+.svc:hover .ico.tt{background:#fff;--ic-bg:#fff}
+.svc .ico.tt svg{width:52px;height:52px}
 .svc h3{font-size:27px;margin-bottom:12px}
 .svc p{color:var(--muted);font-size:15px;transition:color .35s}
 .svc .num{position:absolute;right:24px;top:18px;font:800 italic 64px/1 var(--head);color:rgba(0,0,0,.05);z-index:1}
 .svc:hover .num{color:rgba(255,255,255,.07)}
 .svc .more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:700 15px/1 var(--head);letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.svc-cta{background:var(--red);color:#fff;border-color:var(--red)}
+.svc-cta p{color:rgba(255,255,255,.85)}
+.svc-cta .ico{background:rgba(255,255,255,.15);color:#fff}
+.svc-cta .more{color:#fff}
+.svc-cta .num{color:rgba(255,255,255,.1)}
 
 /* WOF banner */
 .wof{position:relative;padding:0;background:var(--ink);color:#fff;overflow:hidden}
@@ -208,7 +221,7 @@ section{padding:110px 0}
 .book .lead{color:var(--muted);margin-bottom:34px}
 .info{display:grid;gap:18px}
 .info .row{display:flex;gap:18px;align-items:flex-start}
-.info .ic{width:52px;height:52px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.info .ic{width:52px;height:52px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
 .info .ic svg{width:24px;height:24px}
 .info h4{font:700 19px/1.2 var(--head);letter-spacing:1px;text-transform:uppercase}
 .info p{color:var(--muted);font-size:15px}
@@ -340,6 +353,47 @@ footer .hours b{color:#fff;font-weight:500}
   <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
   <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5M3 12h18"/></symbol>
+  <!-- Service icons (two-tone, based on the Motivex flyer) -->
+  <symbol id="s-wof" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="14" style="fill:none;stroke:var(--ic-p);stroke-width:6;stroke-dasharray:5.5 5.5"/>
+    <circle cx="24" cy="24" r="10" style="fill:none;stroke:var(--ic-p);stroke-width:5"/>
+    <g transform="rotate(-45 24 24)" style="fill:none;stroke:var(--ic-a);stroke-width:4;stroke-linecap:round">
+      <path d="M20.5 3 A5.5 5.5 0 1 0 27.5 3"/><path d="M24 12.5V44"/>
+    </g>
+  </symbol>
+  <symbol id="s-mech" viewBox="0 0 48 48">
+    <path d="M10 22 L14 11 Q15 9 17 9 H31 Q33 9 34 11 L38 22 Q40 23 40 25 V32 H8 V25 Q8 23 10 22Z" style="fill:var(--ic-p)"/>
+    <path d="M16.5 12 H31.5 L34.5 21 H13.5Z" style="fill:var(--ic-bg)"/>
+    <circle cx="13.5" cy="26.5" r="2.2" style="fill:var(--ic-bg)"/><circle cx="34.5" cy="26.5" r="2.2" style="fill:var(--ic-bg)"/>
+    <rect x="10" y="31" width="6" height="4" rx="1" style="fill:var(--ic-p)"/><rect x="32" y="31" width="6" height="4" rx="1" style="fill:var(--ic-p)"/>
+    <g style="fill:none;stroke:var(--ic-a);stroke-width:3.5;stroke-linecap:round">
+      <path d="M6.5 39.5 A4.2 4.2 0 1 1 6.5 44.5"/><path d="M41.5 39.5 A4.2 4.2 0 1 0 41.5 44.5"/><path d="M14 42H34"/>
+    </g>
+  </symbol>
+  <symbol id="s-elec" viewBox="0 0 48 48">
+    <g transform="rotate(45 24 24)">
+      <rect x="18.5" y="3" width="3.5" height="9" rx="1.2" style="fill:var(--ic-a)"/><rect x="26" y="3" width="3.5" height="9" rx="1.2" style="fill:var(--ic-a)"/>
+      <path d="M15 11 H33 V20 Q33 28 24 28 Q15 28 15 20Z" style="fill:var(--ic-p)"/>
+      <rect x="21" y="27" width="6" height="5" style="fill:var(--ic-p)"/>
+      <path d="M24 32 V38 Q24 45 17 45" style="fill:none;stroke:var(--ic-p);stroke-width:3.5;stroke-linecap:round"/>
+    </g>
+  </symbol>
+  <symbol id="s-brake" viewBox="0 0 48 48">
+    <circle cx="22" cy="26" r="16" style="fill:var(--ic-p)"/>
+    <circle cx="22" cy="26" r="12.5" style="fill:none;stroke:var(--ic-bg);stroke-width:1.2"/>
+    <circle cx="22" cy="26" r="7" style="fill:var(--ic-bg)"/>
+    <circle cx="22" cy="26" r="3.2" style="fill:var(--ic-p)"/>
+    <path d="M19.2 9.2 A17 17 0 0 1 38.8 23.2" style="fill:none;stroke:var(--ic-a);stroke-width:8;stroke-linecap:round"/>
+  </symbol>
+  <symbol id="s-tyre" viewBox="0 0 48 48">
+    <circle cx="19" cy="24" r="14" style="fill:none;stroke:var(--ic-p);stroke-width:6"/>
+    <circle cx="19" cy="24" r="8" style="fill:none;stroke:var(--ic-p);stroke-width:2"/>
+    <g style="stroke:var(--ic-p);stroke-width:2;stroke-linecap:round"><path d="M19 24V16M19 24L26.6 21.5M19 24L23.7 30.5M19 24L14.3 30.5M19 24L11.4 21.5"/></g>
+    <circle cx="19" cy="24" r="2.8" style="fill:var(--ic-p)"/>
+    <g style="fill:none;stroke:var(--ic-a);stroke-width:3.5;stroke-linecap:round">
+      <path d="M38 5 A5 5 0 1 0 44 5"/><path d="M38 43 A5 5 0 1 1 44 43"/><path d="M41 13.5V34.5"/>
+    </g>
+  </symbol>
   <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
@@ -350,11 +404,11 @@ footer .hours b{color:#fff;font-weight:500}
 <div class="topbar">
   <div class="wrap">
     <div class="tb-left">
-      <span><svg><use href="#i-pin"/></svg>12 Example Road, Auckland 0600</span>
+      <span><svg><use href="#i-pin"/></svg>97c Norton Road, Hamilton</span>
       <span><svg><use href="#i-clock"/></svg>Mon–Fri 7:30am – 5:30pm · Sat 8am – 12pm</span>
     </div>
     <div class="tb-right">
-      <span><svg><use href="#i-mail"/></svg>bookings@motivex.co.nz</span>
+      <span><svg><use href="#i-mail"/></svg><a href="mailto:motivexauto25@gmail.com">motivexauto25@gmail.com</a></span>
     </div>
   </div>
 </div>
@@ -374,7 +428,7 @@ footer .hours b{color:#fff;font-weight:500}
       </ul>
     </nav>
     <div class="head-cta">
-      <div class="head-phone"><small>Call the workshop</small><strong>09 123 4567</strong></div>
+      <a href="tel:02041177225" class="head-phone"><small>Call the workshop</small><strong>020 4117 7225</strong></a>
       <a href="#book" class="btn btn-red">Book Now</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -383,51 +437,68 @@ footer .hours b{color:#fff;font-weight:500}
 
 <!-- Hero slideshow -->
 <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Motivex highlights" style="padding:0">
+  <!-- 01 WOF -->
   <div class="slide active" data-i="0">
-    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=2000&h=1125&fit=crop&q=75')"></div>
+    <div class="bg" style="background-image:url('https://images.pexels.com/photos/6720511/pexels-photo-6720511.jpeg?auto=compress&cs=tinysrgb&w=2200');background-position:center 35%"></div>
     <div class="content">
-      <span class="eyebrow">Your local Kiwi workshop</span>
-      <h1>Driven by <em>precision.</em><br>Built on trust.</h1>
-      <p>Expert mechanical repairs, servicing and WOF inspections for every make and model — done right the first time, at an honest price.</p>
+      <span class="eyebrow">WOF · Your local Hamilton workshop</span>
+      <h1>Fast, fair <em>WOF</em><br>inspections</h1>
+      <p>Thorough Warrant of Fitness checks with on-the-spot repairs, so you're compliant and back on the road quickly.</p>
+      <div class="actions">
+        <a href="#book" class="btn btn-red">Book a WOF <svg><use href="#i-arrow"/></svg></a>
+        <a href="#services" class="btn btn-ghost">Our Services</a>
+      </div>
+    </div>
+  </div>
+  <!-- 02 Mechanical Repair -->
+  <div class="slide" data-i="1">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1555140713-973b9f36cd1e?w=2200&q=80')"></div>
+    <div class="content">
+      <span class="eyebrow">Mechanical Repair</span>
+      <h2>Engine trouble? <em>Sorted.</em></h2>
+      <p>Engine, cooling, suspension and steering repairs for all makes and models, done right the first time at an honest price.</p>
+      <div class="actions">
+        <a href="#book" class="btn btn-red">Book a Repair <svg><use href="#i-arrow"/></svg></a>
+        <a href="#services" class="btn btn-ghost">Our Services</a>
+      </div>
+    </div>
+  </div>
+  <!-- 03 Electrical Repair -->
+  <div class="slide" data-i="2">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1632733711679-529326f6db12?w=2200&q=80')"></div>
+    <div class="content">
+      <span class="eyebrow">Electrical Repair</span>
+      <h2>Warning light <em>on?</em><br>We'll find it.</h2>
+      <p>Batteries, alternators, starters, wiring and auto electrical faults, tracked down and fixed properly.</p>
+      <div class="actions">
+        <a href="#book" class="btn btn-red">Book a Repair <svg><use href="#i-arrow"/></svg></a>
+        <a href="#services" class="btn btn-ghost">Our Services</a>
+      </div>
+    </div>
+  </div>
+  <!-- 04 Brake & Clutches -->
+  <div class="slide" data-i="3">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1568644305664-5c7c2f88fa65?w=2200&q=80')"></div>
+    <div class="content">
+      <span class="eyebrow">Brake &amp; Clutches</span>
+      <h2>Stop <em>safe.</em><br>Drive smooth.</h2>
+      <p>Brake pads, rotors and fluid, plus clutch repairs and replacements for a safe, smooth drive.</p>
       <div class="actions">
         <a href="#book" class="btn btn-red">Book a Service <svg><use href="#i-arrow"/></svg></a>
         <a href="#services" class="btn btn-ghost">Our Services</a>
       </div>
     </div>
   </div>
-  <div class="slide" data-i="1">
-    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=2000&h=1125&fit=crop&q=75')"></div>
+  <!-- 05 Tyres & Service -->
+  <div class="slide" data-i="4">
+    <div class="bg" style="background-image:url('https://images.pexels.com/photos/6870331/pexels-photo-6870331.jpeg?auto=compress&cs=tinysrgb&w=2200');background-position:center 12%"></div>
     <div class="content">
-      <span class="eyebrow">Warrant of Fitness</span>
-      <h2>Fast, fair <em>WOF</em><br>inspections</h2>
-      <p>NZTA-standard WOF checks while you wait. If anything needs fixing, we'll explain it clearly and get you back on the road quickly.</p>
+      <span class="eyebrow">Tyres &amp; Service</span>
+      <h2>Driven by <em>precision.</em><br>Built on trust.</h2>
+      <p>New tyres, puncture repairs and regular servicing with quality oils and filters to keep you moving.</p>
       <div class="actions">
-        <a href="#book" class="btn btn-red">Book a WOF <svg><use href="#i-arrow"/></svg></a>
-        <a href="#wof" class="btn btn-ghost">Learn More</a>
-      </div>
-    </div>
-  </div>
-  <div class="slide" data-i="2">
-    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=2000&h=1125&fit=crop&q=75')"></div>
-    <div class="content">
-      <span class="eyebrow">Advanced diagnostics</span>
-      <h2>Warning light <em>on?</em><br>We'll find it.</h2>
-      <p>Dealer-level scan tools and experienced technicians pinpoint engine, electrical and transmission faults — no guesswork.</p>
-      <div class="actions">
-        <a href="#book" class="btn btn-red">Book Diagnostics <svg><use href="#i-arrow"/></svg></a>
-        <a href="#services" class="btn btn-ghost">See All Services</a>
-      </div>
-    </div>
-  </div>
-  <div class="slide" data-i="3">
-    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=2000&h=1125&fit=crop&q=75')"></div>
-    <div class="content">
-      <span class="eyebrow">Hybrid &amp; EV ready</span>
-      <h2>The future <em>runs</em><br>through here</h2>
-      <p>Trained and equipped to service hybrid and electric vehicles — batteries, brakes, cooling and software updates.</p>
-      <div class="actions">
-        <a href="#book" class="btn btn-red">Book Your EV <svg><use href="#i-arrow"/></svg></a>
-        <a href="#about" class="btn btn-ghost">Why Motivex</a>
+        <a href="#book" class="btn btn-red">Book a Service <svg><use href="#i-arrow"/></svg></a>
+        <a href="#services" class="btn btn-ghost">Our Services</a>
       </div>
     </div>
   </div>
@@ -490,12 +561,12 @@ footer .hours b{color:#fff;font-weight:500}
       <p>Whatever your vehicle needs, our team has the skills, tools and experience to get it sorted — quickly and properly.</p>
     </div>
     <div class="svc-grid">
-      <div class="svc reveal"><span class="num">01</span><div class="ico"><svg><use href="#i-shield"/></svg></div><h3>WOF Inspections</h3><p>Thorough Warrant of Fitness checks with on-the-spot repairs to get you compliant fast.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
-      <div class="svc reveal"><span class="num">02</span><div class="ico"><svg><use href="#i-oil"/></svg></div><h3>Servicing</h3><p>Basic, full and logbook services using quality oils and filters to manufacturer specs.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
-      <div class="svc reveal"><span class="num">03</span><div class="ico"><svg><use href="#i-gauge"/></svg></div><h3>Diagnostics</h3><p>Computer diagnostics for check-engine lights, electrical faults and performance issues.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
-      <div class="svc reveal"><span class="num">04</span><div class="ico"><svg><use href="#i-disc"/></svg></div><h3>Brakes &amp; Suspension</h3><p>Pads, rotors, shocks, bushes and steering — stopping power and a smooth ride.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
-      <div class="svc reveal"><span class="num">05</span><div class="ico"><svg><use href="#i-bolt"/></svg></div><h3>Hybrid &amp; EV</h3><p>Specialist servicing for hybrids and EVs, including battery health reports.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
-      <div class="svc reveal"><span class="num">06</span><div class="ico"><svg><use href="#i-snow"/></svg></div><h3>A/C &amp; Electrical</h3><p>Air-con regas and repairs, batteries, alternators, starters and auto electrical.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+      <div class="svc reveal"><span class="num">01</span><div class="ico tt"><svg><use href="#s-wof"/></svg></div><h3>WOF</h3><p>Thorough Warrant of Fitness checks with on-the-spot repairs to get you compliant fast.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+      <div class="svc reveal"><span class="num">02</span><div class="ico tt"><svg><use href="#s-mech"/></svg></div><h3>Mechanical Repair</h3><p>Engine, cooling, suspension, steering and general mechanical repairs for all makes and models.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+      <div class="svc reveal"><span class="num">03</span><div class="ico tt"><svg><use href="#s-elec"/></svg></div><h3>Electrical Repair</h3><p>Warning lights, batteries, alternators, starters, wiring and auto electrical faults.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+      <div class="svc reveal"><span class="num">04</span><div class="ico tt"><svg><use href="#s-brake"/></svg></div><h3>Brake &amp; Clutches</h3><p>Brake pads, rotors and fluid, plus clutch repairs and replacements for a safe, smooth drive.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+      <div class="svc reveal"><span class="num">05</span><div class="ico tt"><svg><use href="#s-tyre"/></svg></div><h3>Tyres &amp; Service</h3><p>New tyres, puncture repairs and regular servicing with quality oils and filters.</p><a href="#book" class="more">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+      <div class="svc svc-cta reveal"><span class="num">06</span><div class="ico"><svg><use href="#i-phone"/></svg></div><h3>Not sure what you need?</h3><p>Give us a call and we'll talk it through and give you a clear quote.</p><a href="tel:02041177225" class="more">020 4117 7225 <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -509,7 +580,7 @@ footer .hours b{color:#fff;font-weight:500}
       <p>Book your Warrant of Fitness online in under a minute. We'll text you a reminder next time it's due, so you never have to think about it again.</p>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
         <a href="#book" class="btn btn-red">Book a WOF <svg><use href="#i-arrow"/></svg></a>
-        <a href="tel:091234567" class="btn btn-ghost"><svg><use href="#i-phone"/></svg> 09 123 4567</a>
+        <a href="tel:02041177225" class="btn btn-ghost"><svg><use href="#i-phone"/></svg> 020 4117 7225</a>
       </div>
     </div>
     <div class="img">
@@ -588,9 +659,9 @@ footer .hours b{color:#fff;font-weight:500}
       <h2>Book your <em>service</em> today</h2>
       <p class="lead">Fill in the form and our team will confirm your booking within the hour during opening times. Need help sooner? Give us a call.</p>
       <div class="info">
-        <div class="row"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><h4>Phone</h4><p>09 123 4567 · 021 123 4567</p></div></div>
-        <div class="row"><div class="ic"><svg><use href="#i-mail"/></svg></div><div><h4>Email</h4><p>bookings@motivex.co.nz</p></div></div>
-        <div class="row"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><h4>Workshop</h4><p>12 Example Road, Auckland 0600, New Zealand</p></div></div>
+        <div class="row"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><h4>Phone</h4><p><a href="tel:02041177225">020 4117 7225</a></p></div></div>
+        <div class="row"><div class="ic"><svg><use href="#i-mail"/></svg></div><div><h4>Email</h4><p><a href="mailto:motivexauto25@gmail.com">motivexauto25@gmail.com</a></p></div></div>
+        <div class="row"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><h4>Workshop</h4><p>97c Norton Road, Hamilton, New Zealand</p></div></div>
         <div class="row"><div class="ic"><svg><use href="#i-clock"/></svg></div><div><h4>Opening hours</h4><p>Mon–Fri 7:30am – 5:30pm · Sat 8am – 12pm</p></div></div>
       </div>
     </div>
@@ -602,7 +673,7 @@ footer .hours b{color:#fff;font-weight:500}
         <div><label for="f-email">Email</label><input id="f-email" type="email" placeholder="you@example.co.nz"></div>
         <div><label for="f-rego">Rego / plate</label><input id="f-rego" placeholder="ABC123" style="text-transform:uppercase"></div>
         <div><label for="f-svc">Service</label>
-          <select id="f-svc"><option>WOF Inspection</option><option>General Service</option><option>Logbook Service</option><option>Diagnostics</option><option>Brakes &amp; Suspension</option><option>Hybrid / EV</option><option>A/C &amp; Electrical</option><option>Other</option></select></div>
+          <select id="f-svc"><option>WOF</option><option>Mechanical Repair</option><option>Electrical Repair</option><option>Brake &amp; Clutches</option><option>Tyres &amp; Service</option><option>Other</option></select></div>
         <div><label for="f-date">Preferred date</label><input id="f-date" type="date"></div>
         <div class="full"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" placeholder="Describe any noises, warning lights or issues…"></textarea></div>
       </div>
@@ -627,7 +698,7 @@ footer .hours b{color:#fff;font-weight:500}
     </div>
     <div>
       <h4>Services</h4>
-      <ul><li><a href="#services">WOF Inspections</a></li><li><a href="#services">Servicing</a></li><li><a href="#services">Diagnostics</a></li><li><a href="#services">Brakes &amp; Suspension</a></li><li><a href="#services">Hybrid &amp; EV</a></li></ul>
+      <ul><li><a href="#services">WOF</a></li><li><a href="#services">Mechanical Repair</a></li><li><a href="#services">Electrical Repair</a></li><li><a href="#services">Brake &amp; Clutches</a></li><li><a href="#services">Tyres &amp; Service</a></li></ul>
     </div>
     <div>
       <h4>Quick links</h4>
