@@ -237,6 +237,15 @@ form.booking .btn{width:100%;justify-content:center;margin-top:20px;border:0}
 .form-note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
 .form-ok{display:none;background:#e9f8ee;color:#16733a;border-radius:10px;padding:14px;margin-top:14px;text-align:center;font-weight:600}
 
+/* Map */
+.map{position:relative;line-height:0;padding:0!important;border-top:5px solid var(--red)}
+.map iframe{display:block;width:100%;height:440px;border:0}
+.map .map-card{position:absolute;right:max(24px,calc((100% - var(--wrap))/2 + 24px));top:50%;transform:translateY(-50%);background:#fff;line-height:1.5;padding:26px 28px;border-radius:var(--radius);border-left:5px solid var(--red);box-shadow:0 14px 40px rgba(0,0,0,.18);max-width:320px}
+.map .map-card h4{font:800 24px/1 var(--head);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.map .map-card p{color:var(--muted);margin-bottom:16px}
+.map .map-card .btn{padding:12px 22px;font-size:15px}
+@media (max-width:700px){.map iframe{height:340px}.map .map-card{position:static;transform:none;max-width:none;border-radius:0;box-shadow:none}}
+
 /* Footer */
 footer{background:var(--ink);color:#a3a6ae;padding:80px 0 0}
 footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:44px}
@@ -330,6 +339,35 @@ footer .hours b{color:#fff;font-weight:500}
   .reveal{opacity:1;transform:none}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Motivex Automotive",
+  "url": "https://motivexautomotive.co.nz/",
+  "image": "Logo.jpeg",
+  "telephone": "+64 20 4117 7225",
+  "email": "motivexauto25@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "97C Norton Road, Frankton",
+    "postalCode": "3204",
+    "addressLocality": "Hamilton",
+    "addressCountry": "NZ"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "17:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00" }
+  ],
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Warrant of Fitness (WOF)" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mechanical Repair" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Electrical Repair" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Brakes & Clutches" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tyres & Servicing" } }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -661,7 +699,7 @@ footer .hours b{color:#fff;font-weight:500}
       <div class="info">
         <div class="row"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><h4>Phone</h4><p><a href="tel:02041177225">020 4117 7225</a></p></div></div>
         <div class="row"><div class="ic"><svg><use href="#i-mail"/></svg></div><div><h4>Email</h4><p><a href="mailto:motivexauto25@gmail.com">motivexauto25@gmail.com</a></p></div></div>
-        <div class="row"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><h4>Workshop</h4><p>97c Norton Road, Hamilton, New Zealand</p></div></div>
+        <div class="row"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><h4>Workshop</h4><p><a href="#map">97c Norton Road, Hamilton, New Zealand</a></p></div></div>
         <div class="row"><div class="ic"><svg><use href="#i-clock"/></svg></div><div><h4>Opening hours</h4><p>Mon–Fri 7:30am – 5:30pm · Sat 8am – 12pm</p></div></div>
       </div>
     </div>
@@ -681,6 +719,16 @@ footer .hours b{color:#fff;font-weight:500}
       <div class="form-ok" id="formOk">Thanks! We'll be in touch shortly to confirm your booking.</div>
       <p class="form-note">We'll never share your details. Prototype form – not yet connected.</p>
     </form>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="map" id="map" aria-label="Workshop location">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000!2d175.259447!3d-37.7835594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d6d234348a9ee01%3A0x4bed6da15dc3d5dd!2sMotivex%20Automotive!5e0!3m2!1sen!2snz!4v1766300000000!5m2!1sen!2snz" title="Map showing Motivex Automotive at 97c Norton Road, Hamilton" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <div class="map-card">
+    <h4>Find the workshop</h4>
+    <p>97C Norton Road, Frankton, Hamilton 3204</p>
+    <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Motivex+Automotive,+97C+Norton+Road,+Frankton,+Hamilton+3204" target="_blank" rel="noopener">Get directions <svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
