@@ -703,21 +703,26 @@ footer .hours b{color:#fff;font-weight:500}
         <div class="row"><div class="ic"><svg><use href="#i-clock"/></svg></div><div><h4>Opening hours</h4><p>Mon–Fri 7:30am – 5:30pm · Sat 8am – 12pm</p></div></div>
       </div>
     </div>
-    <form class="booking reveal" id="bookForm">
+    <form class="booking reveal" id="bookForm" action="https://formsubmit.co/motivexauto25@gmail.com" method="POST">
       <h3>Request a booking</h3>
+      <input type="hidden" name="_subject" value="New booking request – Motivex website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <div class="fgrid">
-        <div><label for="f-name">Full name</label><input id="f-name" required placeholder="Jane Smith"></div>
-        <div><label for="f-phone">Phone</label><input id="f-phone" type="tel" required placeholder="021 000 0000"></div>
-        <div><label for="f-email">Email</label><input id="f-email" type="email" placeholder="you@example.co.nz"></div>
-        <div><label for="f-rego">Rego / plate</label><input id="f-rego" placeholder="ABC123" style="text-transform:uppercase"></div>
+        <div><label for="f-name">Full name</label><input id="f-name" name="Name" required placeholder="Jane Smith"></div>
+        <div><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" required placeholder="021 000 0000"></div>
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@example.co.nz"></div>
+        <div><label for="f-rego">Rego / plate</label><input id="f-rego" name="Rego" placeholder="ABC123" style="text-transform:uppercase"></div>
         <div><label for="f-svc">Service</label>
-          <select id="f-svc"><option>WOF</option><option>Mechanical Repair</option><option>Electrical Repair</option><option>Brake &amp; Clutches</option><option>Tyres &amp; Service</option><option>Other</option></select></div>
-        <div><label for="f-date">Preferred date</label><input id="f-date" type="date"></div>
-        <div class="full"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" placeholder="Describe any noises, warning lights or issues…"></textarea></div>
+          <select id="f-svc" name="Service"><option>WOF</option><option>Mechanical Repair</option><option>Electrical Repair</option><option>Brake &amp; Clutches</option><option>Tyres &amp; Service</option><option>Other</option></select></div>
+        <div><label for="f-date">Preferred date</label><input id="f-date" name="Preferred date" type="date"></div>
+        <div class="full"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" name="Message" placeholder="Describe any noises, warning lights or issues…"></textarea></div>
       </div>
-      <button type="submit" class="btn btn-red">Send Booking Request <svg><use href="#i-arrow"/></svg></button>
+      <button type="submit" class="btn btn-red" id="bookBtn">Send Booking Request <svg><use href="#i-arrow"/></svg></button>
       <div class="form-ok" id="formOk">Thanks! We'll be in touch shortly to confirm your booking.</div>
-      <p class="form-note">We'll never share your details. Prototype form – not yet connected.</p>
+      <div class="form-ok" id="formErr" style="background:#fdecec;color:#a61b1f">Sorry, something went wrong. Please call us on 020 4117 7225 or email motivexauto25@gmail.com.</div>
+      <p class="form-note">We'll never share your details.</p>
     </form>
   </div>
 </section>
@@ -843,9 +848,19 @@ footer .hours b{color:#fff;font-weight:500}
     document.querySelectorAll('.count').forEach(function(el){el.textContent=el.dataset.to});
   }
 
-  /* ---------- Form (prototype) ---------- */
+  /* ---------- Booking form → FormSubmit (AJAX) ---------- */
   document.getElementById('bookForm').addEventListener('submit',function(e){
-    e.preventDefault();document.getElementById('formOk').style.display='block';this.reset();
+    e.preventDefault();
+    var form=this,btn=document.getElementById('bookBtn'),ok=document.getElementById('formOk'),err=document.getElementById('formErr');
+    ok.style.display='none';err.style.display='none';
+    btn.disabled=true;btn.style.opacity='.6';
+    var data=new FormData(form);
+    if(data.get('Rego'))data.set('Rego',String(data.get('Rego')).toUpperCase());
+    fetch('https://formsubmit.co/ajax/motivexauto25@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:data})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'Send failed');});})
+      .then(function(){ok.style.display='block';form.reset();})
+      .catch(function(){err.style.display='block';})
+      .finally(function(){btn.disabled=false;btn.style.opacity='';});
   });
   document.getElementById('yr').textContent=new Date().getFullYear();
 
