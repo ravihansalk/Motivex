@@ -703,12 +703,13 @@ footer .hours b{color:#fff;font-weight:500}
         <div class="row"><div class="ic"><svg><use href="#i-clock"/></svg></div><div><h4>Opening hours</h4><p>Mon–Fri 7:30am – 5:30pm · Sat 8am – 12pm</p></div></div>
       </div>
     </div>
-    <form class="booking reveal" id="bookForm" action="https://formsubmit.co/motivexauto25@gmail.com" method="POST">
+    <form class="booking reveal" id="bookForm" action="https://api.web3forms.com/submit" method="POST">
       <h3>Request a booking</h3>
-      <input type="hidden" name="_subject" value="New booking request – Motivex website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <!-- Web3Forms access key for motivexauto25@gmail.com (public by design; get one at web3forms.com) -->
+      <input type="hidden" name="access_key" value="b891cdb7-0a51-4e99-b7da-cc477a7a466b">
+      <input type="hidden" name="subject" value="New booking request – Motivex website">
+      <input type="hidden" name="from_name" value="Motivex Website">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div class="fgrid">
         <div><label for="f-name">Full name</label><input id="f-name" name="Name" required placeholder="Jane Smith"></div>
         <div><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" required placeholder="021 000 0000"></div>
@@ -848,7 +849,7 @@ footer .hours b{color:#fff;font-weight:500}
     document.querySelectorAll('.count').forEach(function(el){el.textContent=el.dataset.to});
   }
 
-  /* ---------- Booking form → FormSubmit (AJAX) ---------- */
+  /* ---------- Booking form → Web3Forms ---------- */
   document.getElementById('bookForm').addEventListener('submit',function(e){
     e.preventDefault();
     var form=this,btn=document.getElementById('bookBtn'),ok=document.getElementById('formOk'),err=document.getElementById('formErr');
@@ -856,8 +857,8 @@ footer .hours b{color:#fff;font-weight:500}
     btn.disabled=true;btn.style.opacity='.6';
     var data=new FormData(form);
     if(data.get('Rego'))data.set('Rego',String(data.get('Rego')).toUpperCase());
-    fetch('https://formsubmit.co/ajax/motivexauto25@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:data})
-      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'Send failed');});})
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:data})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw new Error(j.message||'Send failed');});})
       .then(function(){ok.style.display='block';form.reset();})
       .catch(function(){err.style.display='block';})
       .finally(function(){btn.disabled=false;btn.style.opacity='';});
